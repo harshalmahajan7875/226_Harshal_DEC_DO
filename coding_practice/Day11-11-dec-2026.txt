@@ -1,0 +1,117 @@
+I have done practice on Docker and just copy all command from History 
+
+    1  wsl --list --verbose
+    2  cd
+    3  pwd
+    4  df -h
+    5  cd /mnt/d
+    6  ls -lrt
+    7  cd devops/
+    8  ls -lrt
+    9  git status
+   10  cd harshalrepo/
+   11  git status
+   12  wsl --version
+   13  docker --version
+   14  sudo docker --version
+   15  cat /etc/os-release
+   16  ps -p 1 -o comm=
+   17  sudo nano /etc/wsl.conf
+   18  sudo apt update
+   19  sudo apt upgrade -y
+   20  sudo systemctl status docker
+   21  sudo docker --version
+   22  apt-cache policy docker-ce
+   23  cd
+   24  pwd
+   25  sudo apt install docker.io -y
+   26  sudo docker --version
+   27  sudo systemctl status docker
+   28  systemctl stop docker
+   29  sudo systemctl stop docker
+   30  sudo systemctl status docker
+   31  sudo systemctl start docker
+   32  sudo systemctl status docker
+   33  which Docker
+   34  which docker
+   35  df -h
+   36  mkdir  /mnt/d/devops/project
+   37  ls -d /mnt/d
+   38  ls -d /mnt/d/devops/project
+   39  mkdir  /mnt/d/devops/project/python-docker-app
+   40  cd /mnt/d/devops/project/python-docker-app
+   41  ls -lrta
+   42  pwd
+   43  vi app.py
+   44  vi requirements.txt
+   45  vi Dockerfile
+   46  docker build -t pythonapp
+   47  docker build -t pythonapp .
+   48  sudo docker build -t pythonapp .
+   49  docker image
+   50  docker images
+   51  sudo docker images
+   52  docker run -d --name python-container -p 8080:5000 pythonapp:latest .
+   53  sudo docker run -d --name python-container -p 8080:5000 pythonapp:latest .
+   54  sudo docker ps -a
+   55  sudo docker rm python-container
+   56  sudo docker ps -a
+   57  sudo docker run -d   --name python-container   -p 8080:5000   pythonapp:latest
+   58  sudo docker ps -a
+   59  sudo docker ps
+   60  sudo docker logs python-container
+   61  vi app.py
+   62  sudo docker build -t pythonapp:latest .
+   63  sudo docker rm -f python-container
+   64  sudo docker run -d   --name python-container   -p 8080:5000   pythonapp:latest
+   65  sudo docker logs python-container
+   66  sudo docker port python-container
+   67  ls -lrt
+   68  mkdir japp
+   69  cd japp/
+   70  vi data.json
+   71  vi app.py
+   72  vi requirements.txt
+   73  pwd
+   74  vi dockerfile
+   75  ls
+   76  ls -la
+   77  sudo docker build -t pathnexapp .
+   78  sudo docker images
+   79  sudo docker ps
+   80  sudo docker images
+   81  sudo docker run -d -- name pathnexappv1 -p 8080:5000 pathnexapp:latest
+   82  sudo docker run -d --name pathnexappv1 -p 8080:5000 pathnexapp:latest
+   83  sudo docker ps
+   84  sudo docker run -d --name pathnexappv1 -p 8081:5000 pathnexapp:latest
+   85  sudo docker ps
+   86  sudo docker ps -a
+   87  sudo docker rm -f pathnexapp:latest
+   88  sudo docker rm -f pathnexappv1
+   89  sudo docker ps -a
+   90  sudo docker run -d --name pathnexappv1 -p 8081:5000 pathnexapp:latest
+   91  sudo docker ps -a
+   92  sudo docker logs pathnexappv1
+   93  sudo docker ps -a
+   94  vi dockerfile
+   95  sudo docker ps -a
+   96  docker exec -it 480e725aa4f9
+   97  docker exec --help
+   98  docker exec -it 480e725aa4f9 /bin/bash
+   99  sudo docker exec -it 480e725aa4f9 /bin/bash
+  100  sudo docker exec -it 74f8c4ad0324 /bin/bash
+  101  sudo docker ps
+  102  sudo docker ps a
+  103  sudo docker ps -a
+  104  ls -lrt
+  105  cat app.py
+  106  sudo docker ps -a
+  107  git status
+  108  df -h
+  109  cd /mnt/d
+  110  ls -la
+  111  cd devops/
+  112  ls
+  113  cd harshalrepo/
+  114  git status
+  115  history
