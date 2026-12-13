@@ -1,4 +1,4 @@
-I have done practice on Docker and just copy all command from History 
+I have done practice on Docker and just copy all command from History
 
     1  wsl --list --verbose
     2  cd
