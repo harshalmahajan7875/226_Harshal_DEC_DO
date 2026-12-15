@@ -1,0 +1,239 @@
+ 
+# ==========================================
+# 1. CONNECT TO KUBERNETES CLUSTER (EKS)
+# ==========================================
+
+aws configure
+
+aws eks update-kubeconfig --region ap-southeast-2 --name mindspark
+
+kubectl cluster-info
+kubectl config get-contexts
+kubectl config current-context
+kubectl get nodes
+
+
+# ==========================================
+# 2. NAMESPACE COMMANDS
+# ==========================================
+
+kubectl get namespaces
+kubectl get ns
+kubectl create namespace dev
+kubectl create namespace testing
+kubectl create namespace production
+kubectl describe namespace dev
+kubectl delete namespace testing
+
+# Switch namespace
+kubectl config set-context --current --namespace=dev
+
+# Switch to production
+kubectl config set-context --current --namespace=production
+
+# Switch back to default
+kubectl config set-context --current --namespace=default
+
+# Check current namespace
+kubectl config view --minify | grep namespace
+
+
+# ==========================================
+# 3. POD COMMANDS
+# ==========================================
+
+kubectl get pods
+kubectl get pods -A
+kubectl get pods -n dev
+kubectl get pods -o wide
+kubectl describe pod POD_NAME
+kubectl logs POD_NAME
+kubectl logs POD_NAME --previous
+kubectl exec -it POD_NAME -- /bin/bash
+kubectl exec -it POD_NAME -- /bin/sh
+kubectl delete pod POD_NAME
+kubectl get pods -w
+
+
+# ==========================================
+# 4. DEPLOYMENT COMMANDS
+# ==========================================
+
+# Create deployment
+kubectl create deployment nginx --image=nginx
+
+# Create deployment in namespace
+kubectl create deployment nginx --image=nginx -n dev
+
+# Create deployment with 3 replicas
+kubectl create deployment nginx --image=nginx --replicas=3 -n dev
+
+# Check deployments
+kubectl get deployments
+kubectl get deployments -A
+kubectl describe deployment nginx
+
+# Scale replicas
+kubectl scale deployment nginx --replicas=3
+kubectl scale deployment nginx --replicas=5 -n dev
+
+# Update image
+kubectl set image deployment/nginx nginx=nginx:1.28
+
+# Check rollout
+kubectl rollout status deployment/nginx
+
+# Rollback
+kubectl rollout undo deployment/nginx
+
+# Delete deployment
+kubectl delete deployment nginx
+kubectl delete deployment nginx -n dev
+
+
+# ==========================================
+# 5. SERVICE COMMANDS
+# ==========================================
+
+kubectl get services
+kubectl get svc
+kubectl get svc -A
+kubectl get svc -n dev
+kubectl describe svc nginx
+
+# Create ClusterIP service
+kubectl expose deployment nginx --port=80 --target-port=80 --type=ClusterIP
+
+# Create NodePort service
+kubectl expose deployment nginx --port=80 --target-port=80 --type=NodePort
+
+# Create LoadBalancer service
+kubectl expose deployment nginx --port=80 --target-port=80 --type=LoadBalancer
+
+# Delete service
+kubectl delete service nginx
+
+
+# ==========================================
+# 6. REPLICASET COMMANDS
+# ==========================================
+
+kubectl get rs
+kubectl get rs -A
+kubectl get rs -n dev
+kubectl describe rs
+
+
+# ==========================================
+# 7. INGRESS COMMANDS
+# ==========================================
+
+kubectl get ingress -A
+kubectl describe ingress INGRESS_NAME -n dev
+kubectl get ingressclass
+
+
+# ==========================================
+# 8. NODE COMMANDS
+# ==========================================
+
+kubectl get nodes
+kubectl get nodes -o wide
+kubectl describe node NODE_NAME
+kubectl top nodes
+kubectl cordon NODE_NAME
+kubectl uncordon NODE_NAME
+kubectl drain NODE_NAME --ignore-daemonsets
+
+
+# ==========================================
+# 9. YAML FILE COMMANDS
+# ==========================================
+
+kubectl apply -f deployment.yaml
+kubectl apply -f service.yaml
+kubectl apply -f .
+kubectl delete -f deployment.yaml
+kubectl delete -f service.yaml
+kubectl diff -f deployment.yaml
+kubectl get all -A
+
+
+# ==========================================
+# 10. TROUBLESHOOTING COMMANDS
+# ==========================================
+
+kubectl describe pod POD_NAME -n dev
+kubectl logs POD_NAME -n dev
+kubectl logs POD_NAME -n dev --previous
+kubectl get events -A
+kubectl get events -n dev --sort-by=.lastTimestamp
+kubectl get pods -n dev -o wide
+kubectl top pods -A
+kubectl top nodes
+kubectl rollout history deployment/nginx -n dev
+
+
+# ==========================================
+# 11. TERRAFORM COMMANDS
+# ==========================================
+
+terraform init
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
+terraform apply -auto-approve
+terraform plan -out=tfplan
+terraform apply tfplan
+terraform show
+terraform state list
+terraform output
+terraform providers
+terraform plan -refresh-only
+terraform apply -refresh-only
+terraform destroy
+
+
+# ==========================================
+# 12. COMPLETE KUBERNETES PRACTICE
+# ==========================================
+
+# Create namespace
+kubectl create ns practice
+
+# Switch namespace
+kubectl config set-context --current --namespace=practice
+
+# Create deployment
+kubectl create deployment nginx --image=nginx
+
+# Scale to 3 replicas
+kubectl scale deployment nginx --replicas=3
+
+# Check pods
+kubectl get pods -o wide
+
+# Check deployment
+kubectl get deployments
+
+# Check replicasets
+kubectl get rs
+
+# Expose service
+kubectl expose deployment nginx --port=80 --target-port=80 --type=ClusterIP
+
+# Check service
+kubectl get svc
+
+# Check all resources
+kubectl get all
+
+# Delete service
+kubectl delete svc nginx
+
+# Delete deployment
+kubectl delete deployment nginx
+
+# Delete namespace
+kubectl delete ns practice
