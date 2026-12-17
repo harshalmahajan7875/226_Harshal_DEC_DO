@@ -1,0 +1,19 @@
+I have learn about 
+1>k8s services :
+	a>clusterIP
+	b>Nameport
+	c>Loadbalancer
+	d>ExternalNames
+
+where as 
+Istio virtualsercies 
+
+www.pathnex.com user browse ----> DNS name resolve---->AWS Loadbalancer ---->istio ingress gateway-->istio virtual service ( here is the traffic rule and that based on head based,url based, traffic splitting)--->k8s services--->one of the available pod appliction 
+
+
+also studied
+
+PROB 
+liveness PROB
+Readyness PROB
+startup PROB

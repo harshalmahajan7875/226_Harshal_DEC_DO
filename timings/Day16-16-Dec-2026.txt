@@ -1,0 +1,4 @@
+# What I did today
+# 2 hr - watched Kubernetes last class video 
+# 2 hr as per video i uderstand concept like k8s services, istio and its routing type
+# 30 mins  English Practicce 
