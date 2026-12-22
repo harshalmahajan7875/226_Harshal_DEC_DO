@@ -1,0 +1,6 @@
+# What I did today
+# 30 min - Wsl and docker installation 
+# 2 hr practice on Docker ( images creation,deploy on local host)
+# 30 mins  English Practice 
+
+
